@@ -57,7 +57,7 @@ Use the README section 3 template. Documents that never change get one folder (`
 - **Start:** read `plans\STATUS.md` and the open rows of `plans\ISSUES.csv`. Reconcile both with the disk and the undo logs. Claim `plans\locks\<folder-slug>.lock` (session id, start time, scope). Skip locked folders. Report locks older than 24h and never take them over silently.
 - **Small calls:** do listings, hashes, manifests, audits, logs and STATUS/ISSUES updates without asking. Ask only before applying a manifest or doing anything irreversible.
 - **Recommend, don't just ask.** Every flag gets a proposed name or destination and a reason. Group the needs-human items by folder or type, each with an `Invoke-Item "<full path>"` command.
-- **Self-review after every apply:** run `scripts\check.ps1 -Folder <path>` and turn every remaining flag into an ISSUES row (`open` if you can fix it under these rules, `needs-human` if it's a judgment call).
+- **Self-review after every apply:** run `scripts\check.ps1 -Folder <path>` and turn every remaining flag into an ISSUES row (`open` if you can fix it under these rules, `needs-human` if it's a judgment call). Then run `python scripts\sonar_verify.py check --folder <path>` and turn each `disagree` into a `needs-human` ISSUES row with the quote as evidence. Never rename from it.
 - **Definition of done:** the audit is clean (or only needs-human items remain), the session log is in `plans\sessions\`, STATUS is updated and the lock is released. Only then say done.
 - **Unattended runs:** don't stop to ask "want me to continue?". Log blockers as needs-human, park the file in `00 Inbox`, keep going, and consolidate the open items at the end.
 
@@ -80,5 +80,6 @@ Use the README section 3 template. Documents that never change get one folder (`
 - `scripts\sonar_sort.py` (`ssort`): sort a folder with preview, apply and undo.
 - `scripts\sonar_index.py`: index, search and audit. `scripts\check.ps1`: audit one folder.
 - `scripts\sonar_ocr.py`: page-1 OCRia Nano plan/apply (`--yes` is required to apply). Writes text into the index and does not modify the PDF.
+- `scripts\sonar_verify.py`: read-only page-1 fact check (`check --folder <path>`). Compares the person, date and expiry in each name with page 1 and writes a CSV. Needs `document_names` in `config.json`.
 - `scripts\organize.ps1`, `apply-manifest.ps1`, `undo-manifest.ps1`: dry-run-first movers with undo logs.
 - All of them read `config.json`. Test changes against a temp cabinet under `%TEMP%` (`--config`, `--dest-root`, `--db`), never against the real cabinet.

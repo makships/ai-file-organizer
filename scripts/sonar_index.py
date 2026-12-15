@@ -187,6 +187,8 @@ DEFAULT_SETTINGS: dict = {
     ],
     "extra_roots": [],
     "ghostscript": "",
+    "date_order": "MDY",
+    "document_names": {},
 }
 
 

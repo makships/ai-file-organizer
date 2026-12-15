@@ -265,6 +265,7 @@ These are corrections from a real multi-week cleanup. Put all of them in the age
 - A scanner date prefix is not a document date. The file's modified time is not a document date either.
 - If there's no readable document date, keep the original name and log a grouped needs-human issue. Don't guess.
 - Read page 1 before assigning a person. Memory is wrong more often than you'd think. A vital record "everyone knew" was one kid's turned out to belong to the other.
+- `python scripts\sonar_verify.py check --folder "<folder>"` re-reads page 1 of each filed document blind, keeps only facts whose quote is found in the page text, and compares the person, date and expiry in the name with them. It is read-only and reports `agree`, `disagree`, `not_found` or `not_compared`. It needs `document_names` in `config.json`. Design: `docs/design/page1-fact-check.md`.
 
 **Copy-token traps**
 - `Copy`, `_old`, `(1)` and `- Copy` mark duplicates for the audit. Don't leave them in keeper names.
@@ -381,6 +382,7 @@ The project folder holds the scripts, rules and logs. It is **not** the cabinet 
 │   ├── check.ps1              audit one cabinet folder (calls sonar_index.py audit)
 │   ├── sonar_index.py         indexer + search + audit (reads config.json)
 │   ├── sonar_ocr.py           page-1 OCRia Nano read into the index
+│   ├── sonar_verify.py        read-only page-1 fact check of person, date and expiry in names
 │   ├── sonar.py               terminal search (sonar)
 │   ├── sonar_app.pyw          desktop app
 │   ├── sonar_preview.py       preview renderer for the app
@@ -514,6 +516,7 @@ This organizes files *already on* the external drive. To copy new cabinet files 
 | Undo a sort | `ssort --undo plans\undo-log-sort-<stamp>.csv` |
 | Audit a drawer | `.\scripts\check.ps1 -Folder "40 Money"` |
 | OCR new scans | `python scripts\sonar_ocr.py plan --folder "00 Inbox"`, then `apply --folder "00 Inbox" --yes`. Page 1 text is written into the index. The PDF is not changed |
+| Fact-check names against page 1 | `python scripts\sonar_verify.py check --folder "10 Identity"`. Read-only. Writes `plans\verify-<stamp>.csv`; fix each `disagree` by hand |
 | Open the app | Desktop shortcut **Sonar** |
 | Open the modern web UI | `python scripts\sonar_web.py` (opens your browser at `127.0.0.1`) |
 | Back up new cabinet files to an external drive | `python scripts\sonar_backup.py` (dry-run), then `--apply`. See [section 12](#12-automating-backups-to-an-external-drive) |

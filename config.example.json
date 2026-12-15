@@ -85,5 +85,17 @@
     "index_db": "E:\\_index\\index.db",
     "conflicts_root": "E:\\To Review\\Sync Conflicts"
   },
-  "ghostscript": ""
+  "ghostscript": "",
+  "_date_order_readme": "How numeric page-1 dates such as 03/04/2025 are read by sonar_verify.py check: MDY (month first, default) or DMY (day first). A part over 12 is always unambiguous.",
+  "date_order": "MDY",
+  "_document_names_readme": "Names as printed on your documents, per person token, for sonar_verify.py check. The filename aliases in people are never used for this. A person with no entry here is not compared.",
+  "document_names": {
+    "You": [
+      "<Your Name As Printed>"
+    ],
+    "Kid1": [
+      "<Kid1 Full Name As Printed>",
+      "<Kid1 Name Without Middle>"
+    ]
+  }
 }
